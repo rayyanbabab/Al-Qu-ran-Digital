@@ -88,3 +88,31 @@
     @apply stroke-primary;
   }
 }
+
+/* React Bits GPU-Accelerated Shimmer & Star Beam Animations */
+@keyframes quran-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-quran-shimmer {
+  animation: quran-shimmer 4s linear infinite;
+}
+
+@keyframes star-beam {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-star-beam {
+  animation: star-beam 6s linear infinite;
+  will-change: transform;
+}

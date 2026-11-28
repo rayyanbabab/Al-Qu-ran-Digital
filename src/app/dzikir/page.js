@@ -17,6 +17,7 @@ import {
   Volume2,
   Info,
 } from 'lucide-react';
+import { SpotlightCard, ShinyText, LightRays, CountUp } from '@/components/react-bits';
 
 export default function DzikirPage() {
   const [activeTab, setActiveTab] = useState('pagi'); // 'pagi' | 'petang'
@@ -122,14 +123,19 @@ export default function DzikirPage() {
 
       {/* Header Banner */}
       <div className="relative overflow-hidden rounded-2xl bg-base-100 border border-base-300 p-6 sm:p-7 mb-8 shadow-2xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Subtle Ambient Light Rays */}
+        <LightRays color="rgba(4, 120, 87, 0.15)" raysColor="rgba(245, 158, 11, 0.08)" />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-lg">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Sunnah Rasulullah SAW</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content">
-              Dzikir Pagi & Petang
+              <ShinyText variant="gold" speed={4}>
+                Dzikir Pagi & Petang
+              </ShinyText>
             </h1>
             <p className="text-xs sm:text-sm text-base-content/70 leading-relaxed">
               Amalan penjaga diri dan pembuka keberkahan berdasarkan hadits-hadits shahih.
@@ -141,7 +147,9 @@ export default function DzikirPage() {
           <div className="p-4 rounded-xl bg-base-200/40 border border-base-300 min-w-[200px]">
             <div className="flex items-center justify-between text-xs font-medium text-base-content/70 mb-1.5">
               <span>Progres Dzikir</span>
-              <strong className="text-primary font-bold">{progressPercent}%</strong>
+              <strong className="text-primary font-bold">
+                <CountUp to={progressPercent} duration={0.6} />%
+              </strong>
             </div>
             <div className="w-full h-2 rounded-full bg-base-200 overflow-hidden mb-2">
               <div
@@ -150,7 +158,7 @@ export default function DzikirPage() {
               />
             </div>
             <p className="text-[11px] text-base-content/60 text-center">
-              {completedCount} dari {currentList.length} dzikir selesai
+              <CountUp to={completedCount} duration={0.4} /> dari {currentList.length} dzikir selesai
             </p>
           </div>
         </div>
@@ -229,8 +237,14 @@ export default function DzikirPage() {
           const isFinished = currentCount >= item.repeat;
 
           return (
-            <article
+            <SpotlightCard
+              as="article"
               key={item.id}
+              spotlightColor={
+                isFinished
+                  ? 'rgba(16, 185, 129, 0.15)'
+                  : 'rgba(4, 120, 87, 0.1)'
+              }
               className={`relative overflow-hidden rounded-2xl border transition-all duration-200 p-5 sm:p-7 ${
                 isFinished
                   ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-950/10'
@@ -370,7 +384,7 @@ export default function DzikirPage() {
                   </button>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           );
         })}
       </div>

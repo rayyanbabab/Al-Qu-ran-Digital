@@ -22,6 +22,7 @@ import {
   Sunset,
   Sunrise,
 } from 'lucide-react';
+import { SpotlightCard, ShinyText, LightRays, StarBorder } from '@/components/react-bits';
 
 const PRAYER_ICONS = {
   Imsak: Moon,
@@ -125,6 +126,9 @@ export default function JadwalSholatPage() {
 
       {/* Hero Card & Next Prayer Countdown */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-950 to-slate-950 text-white p-6 sm:p-8 mb-8 shadow-xl">
+        {/* Subtle Ambient Light Rays */}
+        <LightRays color="rgba(16, 185, 129, 0.25)" raysColor="rgba(245, 158, 11, 0.12)" />
+
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-lg">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-emerald-200 text-xs font-semibold">
@@ -132,7 +136,9 @@ export default function JadwalSholatPage() {
               <span>Kementerian Agama RI & Aladhan</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Jadwal Sholat & Waktu Imsakiyah
+              <ShinyText variant="gold" speed={4}>
+                Jadwal Sholat & Waktu Imsakiyah
+              </ShinyText>
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/70 leading-relaxed">
               Waktu sholat akurat untuk wilayah Indonesia dengan countdown adzan
@@ -154,25 +160,27 @@ export default function JadwalSholatPage() {
             </div>
           </div>
 
-          {/* Next Prayer Highlight Card */}
+          {/* Next Prayer Highlight Card with StarBorder */}
           {nextPrayerInfo && (
-            <div className="shrink-0 p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 max-w-xs w-full text-center space-y-2 shadow-inner">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-emerald-300">
-                Waktu Sholat Berikutnya
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-                {nextPrayerInfo.name}
-              </h2>
-              <div className="text-3xl font-mono font-bold text-amber-300">
-                {nextPrayerInfo.time}
+            <StarBorder color="#f59e0b" speed="5s" className="shrink-0 max-w-xs w-full">
+              <div className="p-5 rounded-2xl bg-white/10 backdrop-blur-md text-center space-y-2 shadow-inner">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-emerald-300">
+                  Waktu Sholat Berikutnya
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                  {nextPrayerInfo.name}
+                </h2>
+                <div className="text-3xl font-mono font-bold text-amber-300">
+                  {nextPrayerInfo.time}
+                </div>
+                <p className="text-xs text-white/80">
+                  Tersisa:{' '}
+                  <strong className="text-emerald-300 font-semibold">
+                    {nextPrayerInfo.countdownStr}
+                  </strong>
+                </p>
               </div>
-              <p className="text-xs text-white/80">
-                Tersisa:{' '}
-                <strong className="text-emerald-300 font-semibold">
-                  {nextPrayerInfo.countdownStr}
-                </strong>
-              </p>
-            </div>
+            </StarBorder>
           )}
         </div>
       </div>
@@ -224,7 +232,7 @@ export default function JadwalSholatPage() {
         </div>
       </div>
 
-      {/* Main Prayer Times Grid */}
+      {/* Main Prayer Times Grid with SpotlightCard */}
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
           {Array.from({ length: 7 }).map((_, i) => (
@@ -246,8 +254,13 @@ export default function JadwalSholatPage() {
             const Icon = PRAYER_ICONS[prayer.key] || Clock;
 
             return (
-              <div
+              <SpotlightCard
                 key={prayer.key}
+                spotlightColor={
+                  isNext
+                    ? 'rgba(16, 185, 129, 0.2)'
+                    : 'rgba(4, 120, 87, 0.08)'
+                }
                 className={`p-4 rounded-2xl border transition-all text-center flex flex-col items-center justify-between gap-3 ${
                   isNext
                     ? 'border-primary ring-2 ring-primary/20 bg-primary/5 shadow-md'
@@ -284,7 +297,7 @@ export default function JadwalSholatPage() {
                 ) : (
                   <div className="h-4" />
                 )}
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

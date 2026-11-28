@@ -1,10 +1,11 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { RubElHizb } from '@/components/ui/rubElHizb';
 import { getSurahNameId } from '@/lib/surahMeta';
 import { Play, Pause, Volume2 } from 'lucide-react';
+import { SpotlightCard } from '@/components/react-bits/spotlightCard';
+import { StarBorder } from '@/components/react-bits/starBorder';
+import { ShinyText } from '@/components/react-bits/shinyText';
 
 export const SurahCard = ({
   surah,
@@ -23,18 +24,19 @@ export const SurahCard = ({
     }
   };
 
-  return (
-    <Link
-      href={`/my-quran/${surah.number_of_surah}`}
-      className="group block"
+  const cardInner = (
+    <SpotlightCard
+      spotlightColor={
+        isPlaying
+          ? 'rgba(16, 185, 129, 0.18)'
+          : 'rgba(4, 120, 87, 0.08)'
+      }
+      className={`p-4 rounded-xl border bg-base-100 transition-all duration-200 flex items-center justify-between gap-3 ${
+        isPlaying
+          ? 'border-primary ring-2 ring-primary/30 shadow-md bg-primary/5 -translate-y-0.5'
+          : 'border-base-300 hover:border-primary/40 hover:bg-base-200/40 hover:shadow-md hover:-translate-y-0.5'
+      }`}
     >
-      <div
-        className={`relative p-4 rounded-xl border bg-base-100 transition-all duration-200 flex items-center justify-between gap-3 ${
-          isPlaying
-            ? 'border-primary ring-2 ring-primary/30 shadow-md bg-primary/5 -translate-y-0.5'
-            : 'border-base-300 hover:border-primary/40 hover:bg-base-200/40 hover:shadow-md hover:-translate-y-0.5'
-        }`}
-      >
         {/* Left: Number medallion & Surah metadata */}
         <div className="flex items-center gap-3.5 min-w-0">
           <RubElHizb
@@ -113,16 +115,40 @@ export const SurahCard = ({
             )}
 
             <div className="text-right">
-              <span
-                className="font-amiri text-xl sm:text-2xl text-base-content/90 group-hover:text-primary transition-colors block select-none"
-                dir="rtl"
-              >
-                {surah.name_translations?.ar || ''}
-              </span>
+              {isPlaying ? (
+                <ShinyText
+                  variant="gold"
+                  speed={3}
+                  className="font-amiri text-xl sm:text-2xl block select-none"
+                >
+                  <span dir="rtl">{surah.name_translations?.ar || ''}</span>
+                </ShinyText>
+              ) : (
+                <span
+                  className="font-amiri text-xl sm:text-2xl text-base-content/90 group-hover:text-primary transition-colors block select-none"
+                  dir="rtl"
+                >
+                  {surah.name_translations?.ar || ''}
+                </span>
+              )}
             </div>
           </div>
         )}
-      </div>
+    </SpotlightCard>
+  );
+
+  return (
+    <Link
+      href={`/my-quran/${surah.number_of_surah}`}
+      className="group block"
+    >
+      {isPlaying ? (
+        <StarBorder color="#059669" speed="4s">
+          {cardInner}
+        </StarBorder>
+      ) : (
+        cardInner
+      )}
     </Link>
   );
 };

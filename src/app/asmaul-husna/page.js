@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ASMAUL_HUSNA } from '@/lib/asmaulHusnaData';
 import { RubElHizb } from '@/components/ui/rubElHizb';
 import { Search, ChevronRight, BookOpen, Copy, Check } from 'lucide-react';
+import { SpotlightCard, ShinyText, LightRays } from '@/components/react-bits';
 
 export default function AsmaulHusnaPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -55,13 +56,18 @@ export default function AsmaulHusnaPage() {
 
       {/* Hero Card */}
       <div className="relative overflow-hidden rounded-2xl bg-base-100 border border-base-300 p-6 sm:p-7 mb-8 shadow-2xs">
-        <div className="max-w-xl space-y-2">
+        {/* Subtle Ambient Light Rays */}
+        <LightRays color="rgba(4, 120, 87, 0.15)" raysColor="rgba(245, 158, 11, 0.08)" />
+
+        <div className="relative z-10 max-w-xl space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-semibold">
             <BookOpen className="w-3.5 h-3.5" />
             <span>99 Nama-Nama Agung Allah SWT</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content">
-            Asmaul Husna
+            <ShinyText variant="gold" speed={4}>
+              Asmaul Husna
+            </ShinyText>
           </h1>
           <p className="text-xs sm:text-sm text-base-content/70 leading-relaxed">
             &quot;Dialah Allah, tidak ada tuhan selain Dia. Dia mempunyai Asmaul Husna (nama-nama yang terbaik).&quot; (QS. Thaha: 8)
@@ -87,9 +93,10 @@ export default function AsmaulHusnaPage() {
           const isCopied = copiedNumber === item.number;
 
           return (
-            <div
+            <SpotlightCard
               key={item.number}
               onClick={() => handleCopyName(item)}
+              spotlightColor="rgba(4, 120, 87, 0.12)"
               className="p-5 rounded-2xl border border-base-300 bg-base-100 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between cursor-pointer relative"
               title="Klik untuk menyalin"
             >
@@ -134,7 +141,7 @@ export default function AsmaulHusnaPage() {
                   {item.translation}
                 </p>
               </div>
-            </div>
+            </SpotlightCard>
           );
         })}
       </div>

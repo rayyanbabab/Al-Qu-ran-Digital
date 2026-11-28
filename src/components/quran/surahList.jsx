@@ -23,6 +23,7 @@ import {
   ScrollText,
   Heart,
 } from 'lucide-react';
+import { SpotlightCard, ShinyText, LightRays, CountUp } from '@/components/react-bits';
 
 const QUICK_FEATURES = [
   {
@@ -233,6 +234,9 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
       <div className="mb-8">
         {/* Welcome Greeting Banner */}
         <div className="relative overflow-hidden rounded-2xl bg-base-100 border border-base-300 p-6 sm:p-7 mb-6 shadow-2xs">
+          {/* Ambient Spiritual Light Rays */}
+          <LightRays color="rgba(4, 120, 87, 0.15)" raysColor="rgba(217, 119, 6, 0.08)" />
+
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl space-y-2.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-semibold">
@@ -240,7 +244,10 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
                 <span>{greeting}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-base-content">
-                Al-Qur&apos;an Digital Indonesia
+                <ShinyText variant="gold" speed={4}>
+                  Al-Qur&apos;an Digital
+                </ShinyText>{' '}
+                Indonesia
               </h1>
               <p className="text-xs sm:text-sm text-base-content/70 leading-relaxed">
                 Teks lengkap 30 Juz 114 Surah disertai terjemahan dan tafsir resmi
@@ -250,7 +257,10 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
 
             {/* Last read quick card */}
             {lastRead ? (
-              <div className="shrink-0 p-4 rounded-xl bg-base-200/40 border border-base-300 max-w-xs w-full">
+              <SpotlightCard
+                spotlightColor="rgba(4, 120, 87, 0.15)"
+                className="shrink-0 p-4 rounded-xl bg-base-200/40 border border-base-300 max-w-xs w-full"
+              >
                 <div className="flex items-center gap-2 text-xs font-semibold text-primary mb-1">
                   <BookMarked className="w-4 h-4" />
                   <span>Terakhir Dibaca</span>
@@ -268,9 +278,12 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
                   <span>Lanjutkan Tilawah</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
+              </SpotlightCard>
             ) : (
-              <div className="shrink-0 p-4 rounded-xl bg-base-200/40 border border-base-300 max-w-xs w-full">
+              <SpotlightCard
+                spotlightColor="rgba(4, 120, 87, 0.15)"
+                className="shrink-0 p-4 rounded-xl bg-base-200/40 border border-base-300 max-w-xs w-full"
+              >
                 <span className="text-[11px] font-semibold text-primary block uppercase tracking-wider mb-1">
                   Mulai Tilawah
                 </span>
@@ -287,7 +300,7 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
                   <span>Buka Surah</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
+              </SpotlightCard>
             )}
           </div>
         </div>
@@ -304,9 +317,11 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
             {QUICK_FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
-                <Link
+                <SpotlightCard
                   key={feat.href}
+                  as={Link}
                   href={feat.href}
+                  spotlightColor="rgba(4, 120, 87, 0.12)"
                   className="group p-3 rounded-xl border border-base-300 bg-base-100 hover:border-primary/40 hover:bg-base-200/40 transition-all flex flex-col justify-between"
                 >
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-2.5 border border-primary/20 bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-content transition-colors">
@@ -320,7 +335,7 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
                       {feat.desc}
                     </p>
                   </div>
-                </Link>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -338,7 +353,9 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
             }`}
           >
             <Book className="w-3.5 h-3.5" />
-            <span>114 Surah</span>
+            <span>
+              <CountUp to={114} duration={0.8} /> Surah
+            </span>
           </button>
           <button
             onClick={() => setActiveTab('juz')}
@@ -350,7 +367,9 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>30 Juz</span>
+            <span>
+              <CountUp to={30} duration={0.8} /> Juz
+            </span>
           </button>
         </div>
 
@@ -372,7 +391,7 @@ const SurahList = ({ listDisplay, titleOnly, listHeight }) => {
               <span>
                 Menampilkan{' '}
                 <strong className="font-semibold text-base-content">
-                  {filteredQuranData.length}
+                  <CountUp to={filteredQuranData.length} duration={0.5} />
                 </strong>{' '}
                 dari 114 Surah
               </span>
